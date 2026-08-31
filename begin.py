@@ -1,9 +1,11 @@
 
-def rgb_to_hex(num1: int ,num2: int, num3:int):
-    num1_result = f"{num1:02x}"
-    num2_result = f"{num2:02x}"
-    num3_result = f"{num3:02x}"
-    return(f"#{num1_result}{num2_result}{num3_result}")
+def rgb_to_hex(r: int ,g: int, b:int) -> str:
+    if(r<0 or r > 255) or (g<0 or g > 255) or (b<0 or b > 255):
+        raise ValueError("Input values must be between 0 and 255")
+    r_result = f"{r:02x}"
+    g_result = f"{g:02x}"
+    b_result = f"{b:02x}"
+    return(f"#{r_result}{g_result}{b_result}")
     
     
     
