@@ -9,4 +9,4 @@ def restrict_value(value, low, high):
         return value
     
     
-print(restrict_value(50, 0, 255))
+#print(restrict_value(50, 0, 255))
