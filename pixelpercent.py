@@ -9,7 +9,6 @@ def pixel_to_percent(pixels: list[int] ) -> list:
         result.append(round(percent,1)) #to format the percent without the need of converting to a string
     return result
 
-
 test = [4200, 300, 88, 12]
 
 print(pixel_to_percent(test))
