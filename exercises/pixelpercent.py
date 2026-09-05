@@ -1,6 +1,6 @@
-def pixel_to_percent(pixels: list[int] ) -> list:
-    total: int =0
-    result :list[int]=[]
+def pixel_to_percent(pixels ):
+    total =0
+    result =[]
     for number in pixels:
         total +=number
     
