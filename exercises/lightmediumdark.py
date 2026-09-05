@@ -1,5 +1,5 @@
-def bright_check(r:int, g: int,b: int)->str:
-    average:int = (r+g+b)/3
+def bright_check(r, g,b)->str:
+    average = (r+g+b)/3
     check:str = ""
     if (average<0 or average>255):
         raise ValueError("Error in input values")
