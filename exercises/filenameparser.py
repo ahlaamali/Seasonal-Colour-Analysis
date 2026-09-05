@@ -1,7 +1,8 @@
 from pathlib import Path
 
 folder = Path("data/raw/")
-
+#function takes file name written in this form color_lighting and splits it
+# to seperate color and name
 
 
 
