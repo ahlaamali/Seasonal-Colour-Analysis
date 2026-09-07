@@ -25,5 +25,5 @@ def range_score(value,low,high,falloff=0.2):
     
 
 
-print(round(range_score(0.6, 0.6, 1.0),2))
+#print(round(range_score(0.6, 0.6, 1.0),2))
     
