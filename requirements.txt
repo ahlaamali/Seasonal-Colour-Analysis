@@ -4,4 +4,5 @@ mypy==2.3.1
 mypy-extensions==1.1.0
 numpy==2.5.2
 pathspec==1.1.1
+pillow==12.3.0
 typing-extensions==4.16.0
