@@ -1,4 +1,5 @@
 """
+
 Step 1: get the total count.
 Loop the list, add up all the counts. Here that's 4500.
 
@@ -22,7 +23,6 @@ Step 4: divide each total by the count total.
 
 
 Step 5: return them as a tuple.
-
 
 Input =
 A list. Each item is a tuple holding an RGB tuple and a pixel count.
