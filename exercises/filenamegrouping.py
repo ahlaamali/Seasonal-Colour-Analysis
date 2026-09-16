@@ -25,6 +25,7 @@ Test cases:
 Then run it on the real folder with your glob and see whether 
 every colour has exactly 3.
 
+**pathlib notes
 """
 from pathlib import Path
 from filenameparser import name_parse_colour

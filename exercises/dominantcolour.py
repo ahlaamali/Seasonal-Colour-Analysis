@@ -1,4 +1,4 @@
-#counts how often each colour appears and returns the most frequent one as an (r, g, b) tuple
+#counts how often each colour appears and returns the most frequent one as an (r, g, b) tuple, wil be used directly
 def colour_count(pixels:list[tuple]):
     count :dict = {}
    
