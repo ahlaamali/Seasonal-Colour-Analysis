@@ -42,8 +42,10 @@ def euclid(rgb_input):
 
 test_grey = (140, 140, 138) #closest to grey
 test_dark_blue =(25, 35, 75)  #closest to navy
-
-print(euclid(test_dark_blue)) 
+test = (25, 35, 75) #should retrn navy NOT black
+test2 = (15, 18, 40)
+test3 =(8, 10, 28)
+print(euclid(test3)) 
 
        
       
