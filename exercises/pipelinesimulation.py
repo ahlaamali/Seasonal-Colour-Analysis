@@ -4,11 +4,35 @@ from seasonmatcher import season_match
 from weigihtedrgbpair import weighted_rgb_pair
 from filtersmallclusters import filter_small_clusters
 
-def warmth(rgb):
+
+"""
+This is similauted flow of how my app will work:
+warmth, lightness, chroma
+    Take one colour, return how warm, how light, and how vivid it is.
+    Each is a number from 0 to 1.
+
+analyze
+    Takes a list of colours with their pixel counts, plus the season
+    the user picked.
+    Filters out the small clusters so noise does not skew the result.
+    Weight averages the survivors into one colour.
+    Measures that colour on the three axes.
+    Scores it against every season, then returns how well it matched
+    the one the user chose.
+
+apply_cast
+    Shifts every colour as if the lighting changed.
+    Used to check whether the same garment still scores the same
+    under a warm bulb or a fluorescent light.
+    
+    
+
+"""
+def warmth(rgb): #extract warmth 
     r, g, b = rgb
     return restrict_value(((r - b) / 255 + 1) / 2, 0.0, 1.0)
 
-def lightness(rgb):
+def lightness(rgb):#extract lgih
     r, g, b = rgb
     return restrict_value(((r + g + b) / 3) / 255, 0.0, 1.0)
 
@@ -19,7 +43,6 @@ def chroma(rgb):
 
  
 def analyze(clusters, chosen_season):
-    """Exercise 14. Fake cluster list in, scored result out."""
     kept = filter_small_clusters(clusters)
     colour = weighted_rgb_pair(kept)
  
@@ -40,7 +63,6 @@ def analyze(clusters, chosen_season):
  
  
 def apply_cast(clusters, r_mult, g_mult, b_mult):
-    """Exercise 15 helper. Fake a lighting condition."""
     shifted = []
     for (r, g, b), count in clusters:
         shifted.append((
