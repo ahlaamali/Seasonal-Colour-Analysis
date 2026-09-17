@@ -33,7 +33,7 @@ One RGB tuple of floats.
 
 """
 
-def rgb_pair(rgb_list):
+def weighted_rgb_pair(rgb_list):
     sum=0
     red_total=0
     green_total=0
@@ -51,7 +51,7 @@ def rgb_pair(rgb_list):
     return result
 
 
-print(rgb_pair([((10,20,30), 99), ((200,100,50), 1)]))
+print(weighted_rgb_pair([((10,20,30), 99), ((200,100,50), 1)]))
         
 
 
