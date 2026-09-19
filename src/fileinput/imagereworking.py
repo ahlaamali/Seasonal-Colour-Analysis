@@ -29,6 +29,4 @@ def extract_clusters(img, k=4,crop=200):
     #list cast converts it into a list.
     
     return filter_small_clusters(pairs)   # your function, at the end
-    """
-    
-    """
+ 

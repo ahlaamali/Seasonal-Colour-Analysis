@@ -12,7 +12,7 @@ from PIL import Image
 from pathlib import Path
 import numpy as np
 from sklearn.cluster import KMeans
+from imagereworking import extract_clusters
+from skimage.color import rgb2lab
 
 
-grey = np.array(Image.open("data/raw/grey_warm.jpeg"))
-print(grey.mean(axis=(0,1)))
