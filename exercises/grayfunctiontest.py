@@ -27,27 +27,36 @@ from PIL import Image
 from pathlib import Path
 import numpy as np
 
-file_warm = Path("data/raw/mauve_warm.jpeg")
-file_daylight = Path("data/raw/mauve_daylight.jpeg")
+grey_warm = np.array(Image.open("data/raw/grey_warm.jpeg"))
+target = grey_warm.mean()          # 124.28
+scale_warm = target / grey_warm         # [0.930, 0.989, 1.095]
 
-original_daylight = Image.open(file_daylight)
-img_daylight = np.array(original_daylight)
+
+file_warm = Path("data/raw/mauve_warm.jpeg")
+#file_daylight = Path("data/raw/mauve_daylight.jpeg")
+
+#original_daylight = Image.open(file_daylight)
+#img_daylight = np.array(original_daylight)
+
+
 
 original = Image.open(file_warm)
 img_original = np.array(original)
-img_changed = grey_world(img_original)
+corrected = np.clip(img_original * scale_warm, 0, 255).astype(np.uint8)
 
+print(img_original.mean(axis=(0,1)))
+print(corrected.mean(axis=(0,1)))
 
-res = np.hstack([img_changed,original])
+res = np.hstack([corrected,original])
 image_converted = Image.fromarray(res)
 
 #image_converted.show()
 
-channel_original = img_original.mean(axis=(0,1))
-channel_changed = img_changed.mean(axis=(0,1))
+#channel_original = img_original.mean(axis=(0,1))
+#channel_changed = img_changed.mean(axis=(0,1))
 
-print(channel_original)
-print(channel_changed)
+#print(channel_original)
+#print(channel_changed)
 
 
 

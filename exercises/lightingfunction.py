@@ -46,3 +46,24 @@ final = img.resize((200,200), Image.NEAREST)
 
 
 #print(grey_world(warm))
+
+
+def max_rgb(img, percentile=100):
+    """
+    Assume the brightest pixel is white.
+    Survives a single colour filling the frame, because highlights are
+    still near white. Set percentile below 100 to ignore glare and
+    blown out pixels.
+    """
+    assert img.shape[2] == 3
+    img_f = img.astype(np.float64)
+
+    flat = img_f.reshape(-1, 3)
+    if percentile >= 100:
+        brightest = flat.max(axis=0)
+    else:
+        brightest = np.percentile(flat, percentile, axis=0)
+
+    scale = brightest.max() / brightest
+
+    return np.clip(img_f * scale, 0, 255).astype(np.uint8)
