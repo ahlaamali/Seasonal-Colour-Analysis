@@ -1,4 +1,4 @@
-from clamp import restrict_value
+from src.color.clamp import restrict_value
 
 
 def range_score(value,low,high,falloff=0.2):

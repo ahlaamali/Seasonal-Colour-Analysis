@@ -22,7 +22,7 @@ res = np.hstack((a, b))
 """
 
 
-from lightingfunction import grey_world
+from src.whitebalance.lightingfunction import grey_world
 from PIL import Image
 from pathlib import Path
 import numpy as np
@@ -47,7 +47,7 @@ corrected = np.clip(img_original * scale_warm, 0, 255).astype(np.uint8)
 print(img_original.mean(axis=(0,1)))
 print(corrected.mean(axis=(0,1)))
 
-res = np.hstack([corrected,original])
+res = np.hstack([corrected,img_original])
 image_converted = Image.fromarray(res)
 
 #image_converted.show()

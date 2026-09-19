@@ -6,9 +6,11 @@ open with Pillow, exif transpose[ImageOps], convert to NumPy array, resize longe
 from PIL import Image, ImageOps
 from pathlib import Path
 import numpy as np
-from sklearn.cluster import KMeans
-from filtersmallclusters import filter_small_clusters
-from crop import center_crop
+from src.clustering.filtersmallclusters import filter_small_clusters
+from src.imagemodifying.crop import center_crop
+from sklearn.cluster import KMeans  # type: ignore[import-untyped]
+
+
 #reformats images and turns it into an array. saves from having to do steps over and over.
 def image_load(file_path):
     img = Image.open(file_path)

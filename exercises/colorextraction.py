@@ -8,11 +8,6 @@
 
 
 """
-from PIL import Image
-from pathlib import Path
-import numpy as np
-from sklearn.cluster import KMeans
-from imagereworking import extract_clusters
-from skimage.color import rgb2lab
+
 
 

@@ -10,7 +10,7 @@ That's a distance on the circle, so it needs circular distance
 
 """
 
-from clamp import restrict_value
+from src.color.clamp import restrict_value
 
 def normalize(degrees):
     final_num = (degrees % 360 + 360) % 360

@@ -3,7 +3,7 @@ value = how light the season is
 warmth = how warm the season is 0[cool] to 1.0 [very warm]
 chroma = the intensity of the season
 """
-from rangescore import range_score
+from src.scoring.rangescore import range_score
 
 seasons_dictionary = {
     "Winter": {"warmth": (0.0, 0.4), "value": (0.0, 0.5), "chroma": (0.6, 1.0)},

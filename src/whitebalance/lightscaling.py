@@ -2,9 +2,10 @@
 from PIL import Image
 from pathlib import Path
 import numpy as np
-from filenameparser import name_parse_lighting,name_parse_colour
-from pipelinesimulation import analyze
-from imagereworking import image_load,extract_clusters
+from src.fileinput.filenameparser import name_parse_lighting,name_parse_colour
+from src.scoring.pipelinesimulation import analyze
+from src.fileinput.imagereworking import image_load
+from src.clustering.extraction import extract_clusters
 
 def scale_from(path):
     grey = np.array(Image.open(path)).mean(axis=(0,1))

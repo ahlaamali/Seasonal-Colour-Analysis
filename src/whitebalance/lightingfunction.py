@@ -35,13 +35,13 @@ warm[:, :, 1] = 130    # green
 warm[:, :, 2] = 90     # blue
 
 original = Image.fromarray(warm)
-original = original.resize((200,200), Image.NEAREST)
+original = original.resize((200,200), Image.Resampling.NEAREST)
 #original.show()
 
 
 img = grey_world(warm)
 img = Image.fromarray(img)
-final = img.resize((200,200), Image.NEAREST)
+final = img.resize((200,200), Image.Resampling.NEAREST)
 #final.show()
 
 

@@ -1,8 +1,8 @@
 import math
-from clamp import restrict_value
-from seasonmatcher import season_match
-from weigihtedrgbpair import weighted_rgb_pair
-from filtersmallclusters import filter_small_clusters
+from src.color.clamp import restrict_value
+from src.scoring.seasonmatcher import season_match
+from src.clustering.weigihtedrgbpair import weighted_rgb_pair
+from src.clustering.filtersmallclusters import filter_small_clusters
 
 
 """
