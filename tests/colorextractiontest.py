@@ -1,0 +1,17 @@
+from PIL import Image
+from pathlib import Path
+from src.clustering.extraction import extract_clusters
+from src.whitebalance.lightingfunction import max_rgb
+from src.color.colorextraction import rgb_to_lab
+from src.imagemodifying.imagereworking import image_load
+
+for lighting in ["daylight", "warm", "fluorescent"]:
+    path = Path(f"data/raw/mauve_{lighting}.jpeg")
+    img = image_load(path)
+    corrected = max_rgb(img)
+    clusters = extract_clusters(corrected)
+    dominant_rgb = max(clusters, key=lambda x: x[1])[0]
+    lab = rgb_to_lab(dominant_rgb)
+    print(f"{lighting:<12} L={lab[0]:.1f}  a={lab[1]:.1f}  b={lab[2]:.1f}")
+    
+    
