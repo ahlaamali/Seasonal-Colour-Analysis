@@ -51,7 +51,7 @@ def weighted_rgb_pair(rgb_list):
     return result
 
 
-print(weighted_rgb_pair([((10,20,30), 99), ((200,100,50), 1)]))
+#print(weighted_rgb_pair([((10,20,30), 99), ((200,100,50), 1)]))
         
 
 

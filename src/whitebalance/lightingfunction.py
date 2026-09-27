@@ -26,7 +26,8 @@ def grey_world(img):
     return np.clip(balanced_image,0,255).astype(np.uint8)
 
 
-"""Practice array, deliberately warm
+"""
+Practice array, deliberately warm
 """
 
 warm = np.full((50, 50, 3), 0, dtype=np.uint8)
