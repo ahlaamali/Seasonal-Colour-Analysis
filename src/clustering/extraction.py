@@ -7,7 +7,7 @@ import numpy as np
 
 #To turn 300,000 pixels into a handful of colours you can actually score.
 def extract_clusters(img, k=4,crop=200):
-    pixels = center_crop(img,any).reshape(-1, 3).astype(np.float64) #work out the rows, columns are 3 = channels           
+    pixels = center_crop(img,crop).reshape(-1, 3).astype(np.float64) #work out the rows, columns are 3 = channels           
     kmeans = KMeans(n_clusters=k).fit(pixels) #group the pixels into two groups
     counts = np.bincount(kmeans.labels_)
      #kmeans.labels tells you what groups the pixels are in and  bin count is counting how many pixels are in each group

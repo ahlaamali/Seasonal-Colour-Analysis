@@ -6,6 +6,7 @@ from src.color.colorextraction import rgb_to_lab
 from src.imagemodifying.imagereworking import image_load
 
 import numpy as np
+import math
 
 for lighting in ["daylight", "warm", "fluorescent"]:
     path = Path(f"data/raw/mauve_{lighting}.jpeg")
@@ -18,4 +19,5 @@ for lighting in ["daylight", "warm", "fluorescent"]:
     """Formatting: So "daylight" prints as
     "daylight " with four trailing spaces, and "warm" prints as "warm " with eight spaces. 
     It makes the three rows line up neatly"""
+    
     
