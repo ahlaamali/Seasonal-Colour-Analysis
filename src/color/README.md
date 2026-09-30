@@ -6,6 +6,8 @@ L  --> lightness, 0 to 100
 a  -->  green to red axis, roughly -128 to 127
 b  -->  blue to yellow axis, roughly -128 to 127
 
-colour count [dominant colour] = counts how often each colour appears and returns the most frequent one as an (r, g, b) tuple, wil be used directly
+[dominant colour]
+
+colour count  = counts how often each colour appears and returns the most frequent one as an (r, g, b) tuple, wil be used directly
 
 pixel to percent = takes the amount of pixels of each colour present and converts it to percentages, so when i need to deduce the colour i can scrap it based on some arbitrary threshold [maybe 5%]
