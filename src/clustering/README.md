@@ -1,5 +1,6 @@
 # Clustering support
-extract clusters =  turn 300,000 pixels into a handful of colours I can actually score.
+
+extract clusters [extraction] =  turn 300,000 pixels into a handful of colours I can actually score.
 
 filter small clusters = drops anything under 5 percent. I.e A white label on a navy sweater is 200 pixels out of 5,200, so it is filtered from the whole.
 
