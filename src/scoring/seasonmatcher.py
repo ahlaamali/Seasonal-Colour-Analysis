@@ -13,13 +13,6 @@ seasons_dictionary = {
     
 }
 
-"""
-When provided warmth,value, and chroma, this function will find the season
-best matching it by computing the range score for warmth,value and chroma.
-Then taking the average of the computed scores and seeing which season it 
-best aligns with. 
-
-"""
 def season_match(warmth,value,chroma):
     results=[]
     for season,range in seasons_dictionary.items():
@@ -60,6 +53,4 @@ then take the average of  the computed warmth,value,chroma.
 add it to a list with its season as the key.
 
 then at the very end return the dictionary, sorted in descending order
-
-
 """

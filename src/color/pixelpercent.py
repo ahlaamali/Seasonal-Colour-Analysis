@@ -1,4 +1,4 @@
-def pixel_to_percent(pixels ):
+def pixel_to_percent(pixels):
     total =0
     result =[]
     for number in pixels:
@@ -9,6 +9,5 @@ def pixel_to_percent(pixels ):
         result.append(round(percent,1)) #to format the percent without the need of converting to a string
     return result
 
-test = [4200, 300, 88, 12]
-
-print(pixel_to_percent(test))
+#test = [4200, 300, 88, 12]
+#print(pixel_to_percent(test))

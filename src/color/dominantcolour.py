@@ -1,4 +1,4 @@
-#counts how often each colour appears and returns the most frequent one as an (r, g, b) tuple, wil be used directly
+
 def colour_count(pixels:list[tuple]):
     count :dict = {}
    
@@ -19,8 +19,8 @@ def colour_count(pixels:list[tuple]):
             best_count = amount
     return best_colour
     
-    
-print(colour_count([(255,0,0), (255,0,0), (0,0,255)]))
+
+#print(colour_count([(255,0,0), (255,0,0), (0,0,255)]))
         
         
         

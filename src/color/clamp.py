@@ -1,4 +1,3 @@
-#to restrict a value to either a ceiling or floor to make it stay inside a usable range
 
 def restrict_value(value, low, high):
     if(value<low):
