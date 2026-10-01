@@ -47,17 +47,17 @@ def analyze(clusters, chosen_season):
     colour = weighted_rgb_pair(kept)
     lab = rgb_to_lab(colour) 
     
-    w = warmth(colour)
-    l = lightness(colour)
-    c = chroma(colour)
+    w = warmth(lab)
+    l = lightness(lab)
+    c = chroma(lab)
  
     ranked = season_match(w, l, c)
- 
+    print(ranked)
     for season, score, weakest in ranked:
         if season == chosen_season:
             return {
-                "colour": colour,
-                "match": score * 100,
+                "colour": tuple(float(x) for x in colour), #agenetic tool help to convert numpy arrays to float values
+                "match": float(score * 100),
                 "low in": weakest,
                 "best_match": ranked[0][0],
             }
@@ -65,12 +65,12 @@ def analyze(clusters, chosen_season):
 #colours = [
  #   ((255, 0, 0), 500),
  #   ((0, 255, 0), 300),
- #   ((0, 0, 255), 200)
+ #   ((0, 0, 255), 200)#
 #]
 colours = [
     ((10, 20, 60), 4200),    # navy
 ]
-print(analyze(colours, "Winter"))
+#print(analyze(colours, "Winter"))
 
 
  
