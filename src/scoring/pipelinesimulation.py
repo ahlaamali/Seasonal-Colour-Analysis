@@ -25,9 +25,6 @@ apply_cast
     Used to check whether the same garment still scores the same
     under a warm bulb or a fluorescent light.
     
-    
-
-"""
 def warmth(rgb): #extract warmth 
     r, g, b = rgb
     return restrict_value(((r - b) / 255 + 1) / 2, 0.0, 1.0)
@@ -41,11 +38,15 @@ def chroma(rgb):
     return restrict_value((max(r,g,b) - min(r,g,b)) / 255, 0.0, 1.0)
 
 
- 
+
+"""
+from src.color.threeaxes import warmth,lightness,chroma
+from src.color.colorextraction import rgb_to_lab
 def analyze(clusters, chosen_season):
     kept = filter_small_clusters(clusters)
     colour = weighted_rgb_pair(kept)
- 
+    lab = rgb_to_lab(colour) 
+    
     w = warmth(colour)
     l = lightness(colour)
     c = chroma(colour)
@@ -57,9 +58,22 @@ def analyze(clusters, chosen_season):
             return {
                 "colour": colour,
                 "match": score * 100,
-                "reason": weakest,
+                "low in": weakest,
                 "best_match": ranked[0][0],
             }
+ 
+#colours = [
+ #   ((255, 0, 0), 500),
+ #   ((0, 255, 0), 300),
+ #   ((0, 0, 255), 200)
+#]
+colours = [
+    ((10, 20, 60), 4200),    # navy
+]
+print(analyze(colours, "Winter"))
+
+
+ 
  
  
 def apply_cast(clusters, r_mult, g_mult, b_mult):

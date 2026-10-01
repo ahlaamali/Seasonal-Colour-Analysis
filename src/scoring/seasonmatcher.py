@@ -4,16 +4,10 @@ warmth = how warm the season is 0[cool] to 1.0 [very warm]
 chroma = the intensity of the season
 """
 from src.scoring.rangescore import range_score
+from src.seasons import seasons_dictionary
 
-seasons_dictionary = {
-    "Winter": {"warmth": (0.0, 0.4), "value": (0.0, 0.5), "chroma": (0.6, 1.0)},
-    "Spring": {"warmth": (0.6, 1.0), "value": (0.5, 1.0), "chroma": (0.6, 1.0)},
-    "Autumn": {"warmth": (0.8, 1.0), "value": (0.0, 0.5), "chroma": (0.0, 0.4)},
-    "Summer": {"warmth": (0.0, 0.4), "value": (0.5, 1.0), "chroma": (0.0, 0.4)}
-    
-}
 
-def season_match(warmth,value,chroma):
+def season_match(warmth,lightness,chroma):
     results=[]
     for season,range in seasons_dictionary.items():
         ranges= seasons_dictionary[season]
@@ -21,13 +15,21 @@ def season_match(warmth,value,chroma):
         warmth_score = range_score(warmth,low,high)
         
         low,high = ranges["value"]
-        value_score= range_score(value,low,high)
+        value_score= range_score(lightness,low,high)
         
         low,high = ranges["chroma"]
         chroma_score = range_score(chroma,low,high)
         
         average = round((warmth_score+value_score+chroma_score)/3,2)
-        results.append((season,average))
+        
+        weakest = min(
+            ("warmth", warmth_score),
+            ("value", value_score),
+            ("chroma", chroma_score),
+            key=lambda x: x[1] #this grabs the weakest of warmth,value, or chroma
+        )
+
+        results.append((season,average,weakest[0]))
     
     return sorted(results,key =lambda i: i[1],reverse=True) #To sort descendingly
         

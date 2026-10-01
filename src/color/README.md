@@ -6,6 +6,25 @@ L  --> lightness, 0 to 100
 a  -->  green to red axis, roughly -128 to 127
 b  -->  blue to yellow axis, roughly -128 to 127
 
+
+L* = lightness
+
+a* = green ↔ red
+negative = green
+positive = red
+
+a* < 0 → more green
+a* = 0 → neither green nor red
+a* > 0 → more red
+
+b* = blue ↔ yellow
+negative = blue
+positive = yellow
+
+Negative b* → cooler/bluer
+Positive b* → warmer/yellower
+
+
 [dominant colour]
 
 colour count  = counts how often each colour appears and returns the most frequent one as an (r, g, b) tuple, wil be used directly
