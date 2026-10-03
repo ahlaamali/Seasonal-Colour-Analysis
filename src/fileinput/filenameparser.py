@@ -26,5 +26,5 @@ def name_parse_lighting(file_name):
 """
 NAME_PARSE IN ACTION
 for file in folder.glob("*.jpeg"):
-    print(name_parse(file.stem))
+    print(name_parse_colour(file.stem))
 """
