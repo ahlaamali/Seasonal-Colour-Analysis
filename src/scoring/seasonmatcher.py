@@ -28,8 +28,9 @@ def season_match(warmth,lightness,chroma):
             ("chroma", chroma_score),
             key=lambda x: x[1] #this grabs the weakest of warmth,value, or chroma
         )
+        
 
-        results.append((season,average,weakest[0]))
+        results.append((season,float(average),weakest[0]))
     
     return sorted(results,key =lambda i: i[1],reverse=True) #To sort descendingly
         
