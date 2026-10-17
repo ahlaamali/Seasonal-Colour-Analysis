@@ -3,15 +3,19 @@
     padding: 24px;
     align-items: center;
     margin-bottom:30px;
-    font-size:100px;
-    
- 
-    
-    letter-spacing: 0.18px;
-    color: ivory;
-    font: system-ui, 'Segoe UI', Roboto, sans-serif;
-    text-shadow: 0 0 1px hotpink,0 0 11px hotpink;
 
 
 }
+
+h1{
+    font-size:45px;
+    color:#6b6375;
+    letter-spacing: 0.18px;
+    font-family: 'Cormorant Garamond', sans-serif;
+    text-shadow: 0 0 2px #6b6375;
+}
+
+
+
+
 

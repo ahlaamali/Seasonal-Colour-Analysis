@@ -7,14 +7,40 @@
     margin-bottom:50px;
 }
 
-.Image{
+.winterImg,
+.summerImg,
+.springImg,
+.autumnImg{
     padding: 24px;
     width: 275px;
     height:275px;
+    transition: filter 0.1s ease-in-out; 
     
 }
 
-.Image:hover{
-     box-shadow: 0 0 20px 5px gold;
-      transform: scale(1.02); 
+.autumnImg:hover{
+    box-shadow: 0 0 20px 5px sienna;
+    filter: brightness(0.6); 
+}
+
+.winterImg:hover{
+    box-shadow: 0 0 20px 5px navy;
+    transform: scale(1.03); 
+    filter: brightness(0.6); 
+    
+
+}
+
+.springImg:hover{
+    box-shadow: 0 0 20px 5px yellow;
+    transform: scale(1.03);
+    filter: brightness(0.6);  
+
+
+}
+
+.summerImg:hover{
+    box-shadow: 0 0 20px 5px seagreen;
+    transform: scale(1.03); 
+    filter: brightness(0.6); 
 }
