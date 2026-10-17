@@ -1,0 +1,20 @@
+.season-selector {
+    display: flex;  
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom:50px;
+}
+
+.Image{
+    padding: 24px;
+    width: 275px;
+    height:275px;
+    
+}
+
+.Image:hover{
+     box-shadow: 0 0 20px 5px gold;
+      transform: scale(1.02); 
+}

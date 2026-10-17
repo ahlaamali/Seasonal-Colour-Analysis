@@ -1,0 +1,204 @@
+/* ===== MAIN PAGE ===== */
+
+.app {
+    display:flex row;
+    width: 100%;
+    min-height: 100vh;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+/* ===== HEADER ===== */
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 4px;
+    text-align: center;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-top: 0;
+    text-align: center;
+}
+
+/* ===== FORM ELEMENTS ===== */
+
+select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background-color: lightpink;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: white;
+}
+
+/* ===== COLOUR ANALYSIS ===== */
+
+.swatch {
+    width: 300px;
+    height: 300px;
+    border-radius: 8px;
+    background-color: #1a2b3c;
+    margin: 20px auto;
+}
+
+.match {
+    font-size: 24px;
+    text-align: center;
+}
+
+.reason {
+    color: #aaa;
+    text-align: center;
+}
+
+#upload {
+    margin-bottom: 50px;
+}
+
+.prompt {
+    text-align: center;
+}
+
+/* ===== SEASON CARDS ===== */
+
+.photos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+}
+
+.season {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.photos img {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.season-btn {
+    width: 100%;
+    max-width: 200px;
+}
+
+/* ===== SEASONAL OVERLAYS ===== */
+
+.snow,
+.rain,
+.leaves,
+.sunshine {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+    overflow: hidden;
+}
+
+.snow.active,
+.rain.active,
+.leaves.active,
+.sunshine.active {
+    opacity: 1;
+}
+
+/* ===== SNOW ===== */
+
+.flake {
+    position: absolute;
+    top: -10px;
+    border-radius: 50%;
+    background: white;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh);
+    }
+}
+
+/* ===== RAIN ===== */
+
+.raindrop {
+    position: absolute;
+    top: -20px;
+    width: 2px;
+    background: #4aaeec;
+    animation: fall linear infinite;
+}
+
+/* ===== FALLING LEAVES ===== */
+
+.leaf {
+    position: absolute;
+    top: -20px;
+    border-radius: 2px 12px 2px 12px;
+    background: #d98c3f;
+    animation: fall-spin linear infinite;
+}
+
+@keyframes fall-spin {
+    to {
+        transform: translateY(105vh) rotate(720deg);
+    }
+}
+
+/* ===== SUMMER SUN ===== */
+
+.sunshine::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #ffd85e;
+    box-shadow: 0 0 0 0 rgba(255, 216, 94, 0.5);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    50% {
+        box-shadow: 0 0 0 40px rgba(255, 216, 94, 0);
+    }
+}
+
+/* ===== SMALLER SCREENS ===== */
+
+@media (max-width: 700px) {
+    .photos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 380px) {
+    .photos {
+        grid-template-columns: 1fr;
+    }
+}

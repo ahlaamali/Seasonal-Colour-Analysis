@@ -1,0 +1,17 @@
+.header {
+    display: flex row;  
+    padding: 24px;
+    align-items: center;
+    margin-bottom:30px;
+    font-size:100px;
+    
+ 
+    
+    letter-spacing: 0.18px;
+    color: ivory;
+    font: system-ui, 'Segoe UI', Roboto, sans-serif;
+    text-shadow: 0 0 1px hotpink,0 0 11px hotpink;
+
+
+}
+
