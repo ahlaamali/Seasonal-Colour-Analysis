@@ -1,5 +1,16 @@
 /* ===== MAIN PAGE ===== */
 
+.landingPage {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.seasonContent {
+    flex: 1;
+}
+
 .app {
     display:flex row;
     width: 100%;
