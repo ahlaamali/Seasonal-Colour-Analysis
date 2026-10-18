@@ -1,13 +1,14 @@
 
 footer{
     background-color: #33333321;
-    color: white;
-    font-family: 'Cormorant Garamond', sans-serif;
+    color:#6b6375;
+    text-shadow: 0 0 1px #6b6375;
     text-align: center;
     padding: 12px;
-      left: 0;
+    right:0;
     bottom: 0;
     width: 100%;
+    position:absolute;
 
 
 

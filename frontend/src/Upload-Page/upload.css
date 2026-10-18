@@ -1,0 +1,59 @@
+
+.image-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 50px;
+    text-align: center;
+    color: #857f8e;
+    gap: 15px;
+}
+
+.photo-container {
+    width: 200px;
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border: 2px solid #c8c0d0;
+    border-radius: 12px;
+    background-color: #faf8fc;
+}
+
+.photo-preview,
+.camera-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.upload-options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.upload-button,
+.upload-options button {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 1px solid #c8c0d0;
+    border-radius: 8px;
+    background-color: #faf8fc;
+    color: black;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.upload-button:hover,
+.upload-options button:hover {
+    background-color: #eae5ef;
+}
+
+.file-input {
+    display: none;
+}

@@ -1,5 +1,7 @@
 /* ===== MAIN PAGE ===== */
-
+body{
+    font-family: 'Cormorant Garamond', sans-serif;
+}
 .landingPage {
     min-height: 100vh;
     display: flex;
