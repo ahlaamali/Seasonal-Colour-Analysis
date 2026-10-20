@@ -3,11 +3,11 @@ import { useState } from 'react';
 
 function ImageUpload() {
     const [photo, setPhoto] = useState(null);
+    const [imageFile, setImageFile] = useState(null); //iamgeFie is the actual selected file that will be sent to FastAPI.
     const [error, setError] = useState('');
 
     function handlePhotoChange(event) {
         const file = event.target.files[0];
-
         if (!file) return;
 
         if (!file.type.startsWith('image/')) {
@@ -15,8 +15,24 @@ function ImageUpload() {
             return;
         }
 
+    async function handleUpload(file) {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const response = await fetch('http://127.0.0.1:8000/upload', {
+            method: 'POST',
+            body: formData,
+        });
+
+        const data = await response.json();
+        console.log(data);
+    }
+        
+
         setPhoto(URL.createObjectURL(file));
+        setImageFile(file);
         setError('');
+        handleUpload(file);
     }
 
 
@@ -28,6 +44,7 @@ function ImageUpload() {
                         src={photo}
                         alt="Your garment"
                         className="photo-preview"
+                        
                     />
                 ) : (
                     <p>Photo preview</p>

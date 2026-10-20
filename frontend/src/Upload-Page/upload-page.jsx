@@ -1,17 +1,16 @@
-import Footer from '../Footer/footer';
-import Header from '../Header/header';
 import ImageUpload from './image-upload';
 import './upload.css'
 import '../Footer/footer.css';
 import '../Header/header.css';
+import BackButton from './Back-button';
 
 
-function Upload() {
+function Upload({onBack}) {
   return(
     <>
-     <Header title="Upload your photo"/>
-     <ImageUpload/> 
-     <Footer />
+     <ImageUpload/>    
+     <BackButton onBack={onBack} />
+
     </>
 
   );

@@ -2,7 +2,9 @@
     display: flex row;  
     padding: 24px;
     align-items: center;
-    margin-bottom:30px;
+    margin-bottom:20px;
+    font-size:28px;
+
 
 
 }
