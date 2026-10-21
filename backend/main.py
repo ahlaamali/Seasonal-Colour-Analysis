@@ -34,5 +34,5 @@ async def get_upload(
     result = analyze_photo(image_data, season)
     
     
-    return {"Result": result}
+    return {"result": result}
 

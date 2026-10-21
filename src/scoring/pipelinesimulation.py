@@ -61,6 +61,13 @@ def analyze(clusters, chosen_season):
                 "low in": weakest,
                 "best_match": ranked[0][0],
             }
+    return next(
+        (s, score, weakest)
+        for s, score, weakest in ranked
+        if s == chosen_season
+)
+
+    
  
 #colours = [
  #   ((255, 0, 0), 500),

@@ -18,7 +18,7 @@ for rgb, count in clusters:
     lab = rgb2lab(np.array(rgb).reshape(1,1,3) / 255.0)[0,0]
     print(f"count {count}  Lab {np.round(lab, 1)}")
 
-step 2:
+
 1. Load the photo.
 You have load_image for this. Pass it the path for that lighting condition.
 

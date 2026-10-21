@@ -1,10 +1,35 @@
 
 import { useState } from 'react';
 
-function ImageUpload() {
+function ImageUpload({season}) {
     const [photo, setPhoto] = useState(null);
-    const [imageFile, setImageFile] = useState(null); //iamgeFie is the actual selected file that will be sent to FastAPI.
+    const [imageFile, setImageFile] = useState(null);
     const [error, setError] = useState('');
+    const [result, setResult] = useState(null);
+
+    async function handleUpload(file) {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('season', season);
+
+        try {
+            const response = await fetch('http://127.0.0.1:8000/upload', {
+            method: 'POST',
+            body: formData,
+            });
+
+            if (!response.ok) {
+            throw new Error('Please try again.');
+            }
+
+            const data = await response.json();
+            console.log("Backend response:", data);
+            setResult(data.result ?? data);
+            setError('');
+        } catch (err) {
+            setError(err.message);
+          }
+        }
 
     function handlePhotoChange(event) {
         const file = event.target.files[0];
@@ -14,19 +39,6 @@ function ImageUpload() {
             setError('Please choose an image file.');
             return;
         }
-
-    async function handleUpload(file) {
-        const formData = new FormData();
-        formData.append('file', file);
-
-        const response = await fetch('http://127.0.0.1:8000/upload', {
-            method: 'POST',
-            body: formData,
-        });
-
-        const data = await response.json();
-        console.log(data);
-    }
         
 
         setPhoto(URL.createObjectURL(file));
@@ -34,7 +46,8 @@ function ImageUpload() {
         setError('');
         handleUpload(file);
     }
-
+    console.log("Selected season:", season);
+    console.log("Result data:", result);
 
     return (
         <section className="image-upload">
@@ -68,10 +81,25 @@ function ImageUpload() {
                 />
 
       
-            </div>
+           {error && <p role="alert">{error}</p>}
+           </div>
 
-            {error && <p role="alert">{error}</p>}
+        {result && (
+        <div className="analysis-result">
+            <h2>Your Colour Analysis</h2>
+
+            <p>
+            {result.match >= 50
+                ? `This colour matches your ${season} season!`
+                : `This colour is a weaker match for your ${season} season.`}
+            </p>
+
+            <p>Match percentage: {result?.match ?? "No score yet"}%</p>
+        </div>
+        )}
+        
         </section>
+        
     );
 }
 

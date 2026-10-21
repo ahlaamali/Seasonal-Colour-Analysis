@@ -6,7 +6,7 @@ from src.imagemodifying.imagereworking import image_load
 from src.whitebalance.lightingfunction import max_rgb
 from src.clustering.extraction import extract_clusters
 from src.scoring.pipelinesimulation import analyze
-from src.fileinput.filenameparser import name_parse
+
 """
 Goal for project:
 The user chooses their seasonal palette → the program analyzes their garment → it reports how well the garment fits that season.
@@ -16,7 +16,7 @@ The user chooses their seasonal palette → the program analyzes their garment �
 def main():
    parser = argparse.ArgumentParser() #intialize a parser
    #tell it what you need from the user
-   parser.add_argument("--season",choices=["Winter","Autumn","Spring","Summer"]) #tells python what input I want  and specifies the choices available
+   parser.add_argument("--season",choices=["Winter","Autumn","Spring","Summer"]) #tells python what input I want and specifies the choices available
    parser.add_argument("path")
    args = parser.parse_args() #collect user input
    folder = Path(args.path)

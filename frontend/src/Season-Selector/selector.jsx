@@ -2,8 +2,7 @@
 
 function Selector({onSeasonClick}){
     const handleSeasonClick=(season)=>{
-        console.log(season);
-        onSeasonClick();
+        onSeasonClick(season);
     };
     
     return (

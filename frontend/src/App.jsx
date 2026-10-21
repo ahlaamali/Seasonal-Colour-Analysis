@@ -31,9 +31,17 @@ function App() {
 
       <main className="seasonContent">
           {display ? (
-              <Upload onBack={() => setDisplay(false)} />
+            <Upload
+              onBack={() => setDisplay(false)}
+              season={season}
+            />
           ) : (
-              <Selector onSeasonClick={() => setDisplay(true)} />
+            <Selector
+              onSeasonClick={(chosenSeason) => {
+                setSeason(chosenSeason);
+                setDisplay(true);
+              }}
+            />
           )}
   
       </main>

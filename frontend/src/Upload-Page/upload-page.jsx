@@ -5,10 +5,10 @@ import '../Header/header.css';
 import BackButton from './Back-button';
 
 
-function Upload({onBack}) {
+function Upload({onBack, season}) {
   return(
     <>
-     <ImageUpload/>    
+     <ImageUpload season={season} />
      <BackButton onBack={onBack} />
 
     </>

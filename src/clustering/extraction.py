@@ -1,7 +1,7 @@
 from src.clustering.filtersmallclusters import filter_small_clusters
 from src.imagemodifying.crop import center_crop
-from sklearn.cluster import KMeans  # type: ignore[import-untyped]
-import numpy as np
+from sklearn.cluster import KMeans  
+import numpy as np 
 
 
 
@@ -18,4 +18,5 @@ def extract_clusters(img, k=4,crop=200):
     #list cast converts it into a list.
     
     return filter_small_clusters(pairs)   # your function, at the end
+ 
  
