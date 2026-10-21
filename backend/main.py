@@ -1,6 +1,7 @@
 
-from fastapi import FastAPI, File, UploadFile
+from fastapi import FastAPI, File, UploadFile,Form
 from fastapi.middleware.cors import CORSMiddleware
+from analysis import analyze_photo
 
 app = FastAPI()
 
@@ -25,6 +26,13 @@ def get_season():
 
 
 @app.post("/upload")
-async def get_upload(file: UploadFile = File(...)):
+async def get_upload(
+    file: UploadFile = File(...), 
+    season: str = Form(...)
+):
     image_data = await file.read()
-    return {"message": "Image was uploaded!"}
+    result = analyze_photo(image_data, season)
+    
+    
+    return {"Result": result}
+
