@@ -22,7 +22,7 @@ res = np.hstack((a, b))
 """
 
 
-from src.whitebalance.lightingfunction import grey_world
+from src.whitebalance.lighting_calculations import grey_world
 from PIL import Image
 from pathlib import Path
 import numpy as np

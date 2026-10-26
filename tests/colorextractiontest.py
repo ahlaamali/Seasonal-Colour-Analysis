@@ -1,9 +1,9 @@
 from PIL import Image
 from pathlib import Path
-from src.clustering.extraction import extract_clusters
-from src.whitebalance.lightingfunction import max_rgb
-from src.color.colorextraction import rgb_to_lab
-from src.imagemodifying.imagereworking import image_load
+from src.clustering.cluster_calculations import extract_clusters
+from src.whitebalance.lighting_calculations import max_rgb
+from src.color.color_calculations import rgb_to_lab
+from src.imagemodifying.image_calculations import image_load
 
 import numpy as np
 import math

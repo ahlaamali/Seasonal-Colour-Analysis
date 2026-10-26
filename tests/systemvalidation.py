@@ -1,9 +1,9 @@
 import json
 from pathlib import Path
 from src.fileinput.filenameparser import name_parse_colour
-from src.clustering.extraction import extract_clusters
-from src.scoring.pipelinesimulation import analyze
-from src.imagemodifying.imagereworking import image_load
+from src.clustering.cluster_calculations import extract_clusters
+from src.scoring.score_calculations import analyze
+from src.imagemodifying.image_calculations import image_load
 folder = Path("data/raw/")
 
 with open("data/labels.json","r") as file:

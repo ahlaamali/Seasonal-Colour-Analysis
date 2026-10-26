@@ -1,4 +1,4 @@
-from src.scoring.pipelinesimulation import analyze,apply_cast
+from src.scoring.score_calculations import analyze,apply_cast
 
 """
 
