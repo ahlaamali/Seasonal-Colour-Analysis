@@ -4,7 +4,6 @@ To do list:
 TWEAK FOR ACCURACY AND ADD REMAINDER SUB-SEASONS
 ORGANIZE PROJECT STRUCTURE 
     --> Optimize agenetic results and scoring
-    --> Cleanup unused functions and code
     --> Update README and documentation
     --> Add more tests and test images
 """
