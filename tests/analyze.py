@@ -5,7 +5,7 @@ from pathlib import Path
 from src.imagemodifying.image_calculations import image_load
 from src.whitebalance.lighting_calculations import max_rgb
 from src.clustering.cluster_calculations import extract_clusters
-from src.scoring.pipelinesimulation import analyze
+from src.scoring.score_calculations import analyze
 
 """
 Goal for project:

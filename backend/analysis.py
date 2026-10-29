@@ -8,9 +8,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.whitebalance.lightingfunction import max_rgb
-from src.clustering.extraction import extract_clusters
-from src.scoring.pipelinesimulation import analyze
+from src.whitebalance.lighting_calculations import max_rgb
+from src.clustering.cluster_calculations import extract_clusters
+from src.scoring.score_calculations import analyze
 
 
 def analyze_photo(image_data:bytes,season:str):
@@ -18,7 +18,6 @@ def analyze_photo(image_data:bytes,season:str):
     image_reworked = ImageOps.exif_transpose(img).convert("RGB")
     image_reworked.thumbnail((512, 512))
     corrected_image = np.array(image_reworked)
-    #img_new = Image.fromarray(corrected_image).show()
     
     adjusted = max_rgb(corrected_image)
     clusters = extract_clusters(adjusted)

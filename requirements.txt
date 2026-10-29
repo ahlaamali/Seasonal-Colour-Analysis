@@ -19,3 +19,6 @@ scipy==1.18.1
 threadpoolctl==3.7.0
 tifffile==2026.9.15
 typing-extensions==4.16.0
+fastapi==0.158.2
+uvicorn==0.54.0
+python-multipart==0.0.32

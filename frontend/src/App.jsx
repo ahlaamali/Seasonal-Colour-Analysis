@@ -52,12 +52,4 @@ function App() {
 
 
 
-/*
-function App() {
-  <title>Season Finder</title>
-  return <Upload />;
-}*/
-
-
-
 export default App;
