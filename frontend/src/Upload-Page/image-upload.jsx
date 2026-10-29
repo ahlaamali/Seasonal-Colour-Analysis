@@ -6,8 +6,10 @@ function ImageUpload({season}) {
     const [imageFile, setImageFile] = useState(null);
     const [error, setError] = useState('');
     const [result, setResult] = useState(null);
+    const [status, setStatus] = useState("idle");
 
     async function handleUpload(file) {
+        setStatus("loading");
         const formData = new FormData();
         formData.append('file', file);
         formData.append('season', season);
@@ -26,25 +28,32 @@ function ImageUpload({season}) {
             console.log("Backend response:", data);
             setResult(data.result ?? data);
             setError('');
+            setStatus("success"); 
+
         } catch (err) {
             setError(err.message);
+            setStatus("error");   
           }
+        
         }
 
     function handlePhotoChange(event) {
         const file = event.target.files[0];
         if (!file) return;
-
         if (!file.type.startsWith('image/')) {
             setError('Please choose an image file.');
+            setStatus("error");
             return;
         }
-        
+      
 
         setPhoto(URL.createObjectURL(file));
         setImageFile(file);
         setError('');
         handleUpload(file);
+    }
+    if(status === "error") {
+        setError('Upload failed. Please try again.');
     }
     console.log("Selected season:", season);
     console.log("Result data:", result);
