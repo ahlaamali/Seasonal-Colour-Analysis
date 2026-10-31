@@ -1,3 +1,7 @@
+import winterImage from '../Images/winter.png';
+import autumnImage from '../Images/autumn.png';
+import springImage from '../Images/spring.png';
+import summerImage from '../Images/summer.png';
 
 
 function Selector({onSeasonClick}){
@@ -7,24 +11,24 @@ function Selector({onSeasonClick}){
     
     return (
         <div className="season-selector">
-            <div className = "Winter">
-                <img className="winterImg"src="src/Images/winter.png" alt ="Winter image"
+                <div className = "Winter">
+                    <img className="winterImg"src={winterImage} alt ="Winter image"
                 onClick={()=>handleSeasonClick("Winter")}/>
 
 
             </div>
              <div className = "Autumn">
-                <img className="autumnImg"src="src/Images/autumn.png" alt ="Autumn image"
+                <img className="autumnImg"src={autumnImage} alt ="Autumn image"
                 onClick={()=>handleSeasonClick("Autumn")}/>
                
             </div>
              <div className = "Spring">
-                <img className="springImg"src="src/Images/spring.png" alt ="Spring image"
+                <img className="springImg"src={springImage} alt ="Spring image"
                 onClick={()=>handleSeasonClick("Spring")}/>
                
             </div>
              <div className = "Summer">
-                <img className="summerImg"src="src/Images/summer.png" alt ="Summer image"
+                <img className="summerImg"src={summerImage} alt ="Summer image"
                 onClick={()=>handleSeasonClick("Summer")}/>
             </div>
 
