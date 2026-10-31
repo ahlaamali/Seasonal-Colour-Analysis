@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 function ImageUpload({season}) {
     const [photo, setPhoto] = useState(null);
@@ -7,6 +7,14 @@ function ImageUpload({season}) {
     const [error, setError] = useState('');
     const [result, setResult] = useState(null);
     const [status, setStatus] = useState("idle");
+
+    useEffect(() => {
+    return () => {
+        if (photo) {
+            URL.revokeObjectURL(photo);
+        }
+    };
+}, [photo]);
 
     async function handleUpload(file) {
         setStatus("loading");
@@ -31,8 +39,8 @@ function ImageUpload({season}) {
             setStatus("success"); 
 
         } catch (err) {
-            setError(err.message);
-            setStatus("error");   
+            console.error('Upload error:', err);
+            setError(err.message || 'Upload failed. Please try again.');  
           }
         
         }
@@ -48,13 +56,12 @@ function ImageUpload({season}) {
       
 
         setPhoto(URL.createObjectURL(file));
+        setResult(null);
         setImageFile(file);
         setError('');
         handleUpload(file);
     }
-    if(status === "error") {
-        setError('Upload failed. Please try again.');
-    }
+    
     console.log("Selected season:", season);
     console.log("Result data:", result);
 
