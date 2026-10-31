@@ -9,5 +9,5 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Say hello
+      - name: Greeting
         run: echo "My github actions workflow is working!"
