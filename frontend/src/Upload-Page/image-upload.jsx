@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from 'react';
 
-function ImageUpload({season}) {
+function ImageUpload({season,subSeason}) {
     const [photo, setPhoto] = useState(null);
     const [imageFile, setImageFile] = useState(null);
     const [error, setError] = useState('');
@@ -21,6 +21,7 @@ function ImageUpload({season}) {
         const formData = new FormData();
         formData.append('file', file);
         formData.append('season', season);
+        formData.append('subSeason', subSeason);
 
         try {
             const response = await fetch('http://127.0.0.1:8000/upload', {
@@ -29,7 +30,9 @@ function ImageUpload({season}) {
             });
 
             if (!response.ok) {
-            throw new Error('Please try again.');
+                const errorData = await response.json();
+                console.log("Backend validation error:", errorData);
+                throw new Error('Please try again.');
             }
 
             const data = await response.json();
@@ -41,6 +44,7 @@ function ImageUpload({season}) {
         } catch (err) {
             console.error('Upload error:', err);
             setError(err.message || 'Upload failed. Please try again.');  
+            setStatus("error");
           }
         
         }
@@ -76,7 +80,7 @@ function ImageUpload({season}) {
                         
                     />
                 ) : (
-                    <p>Photo preview</p>
+                    <p>Image</p>
                 )}
             </div>
 
@@ -98,19 +102,27 @@ function ImageUpload({season}) {
 
       
            {error && <p role="alert">{error}</p>}
+           {status === "loading" && (
+            <p className="analyzing">
+                Analyzing...
+            </p>
+         )}
            </div>
 
         {result && (
-        <div className="analysis-result">
+        <div className="analysis-fade-in">
             <h2>Your Colour Analysis</h2>
 
-            <p>
-            {result.match >= 50
-                ? `This colour matches your ${season} season!`
-                : `This colour is a weaker match for your ${season} season.`}
-            </p>
+            {result.match >= 60 ? (
+            <>
+                <p>This is in line with {subSeason}!</p>
 
-            <p>Match percentage: {result?.match ?? "No score yet"}%</p>
+            </>
+        ) : (
+            <p>This is not in line with {subSeason}.</p>
+        )}
+
+        <p>Match percentage: {result.match}%</p>
         </div>
         )}
         

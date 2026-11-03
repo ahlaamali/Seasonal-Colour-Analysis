@@ -10,7 +10,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        "https://d3982cjwcu5hj1.cloudfront.net",
+        
     ],
     allow_methods=["*"],
     allow_headers=["*"],
@@ -28,12 +28,17 @@ def get_season():
 
 @app.post("/upload")
 async def get_upload(
-    file: UploadFile = File(...), 
-    season: str = Form(...)
+    file: UploadFile = File(...),
+    season: str = Form(...),
+    subSeason: str = Form(...)
+
 ):
     image_data = await file.read()
-    result = analyze_photo(image_data, season)
+    result = analyze_photo(image_data,season,subSeason)
+
     
     
-    return {"result": result}
+    return {"result": result,
+            "season":season,
+            "subseason":subSeason}
 

@@ -14,7 +14,9 @@ import { useState } from 'react';
 function App() {
   
   const [display, setDisplay] = useState(false);
+  const [subSeason, setSubSeason] = useState('');
   const [season, setSeason] = useState('');
+
   async function getSeason() {
   const response = await fetch(
     'http://127.0.0.1:8000/season'
@@ -27,21 +29,26 @@ function App() {
 
   return (
     <div className="landingPage">
-        <Header title={display ? "Upload your photo" : "Pick your season"}/>
+        <Header title={display ? "Upload your photo" : "Choose your season"}/>
 
       <main className="seasonContent">
           {display ? (
             <Upload
               onBack={() => setDisplay(false)}
               season={season}
-            />
+              subSeason={subSeason}
+          />
           ) : (
             <Selector
-              onSeasonClick={(chosenSeason) => {
-                setSeason(chosenSeason);
-                setDisplay(true);
+            onSeasonClick={(chosenSeason) => {
+                  setSeason(chosenSeason);
               }}
-            />
+
+            onSubseasonClick={(chosenSubseason) => {
+                  setSubSeason(chosenSubseason);
+                  setDisplay(true);
+              }} 
+          />
           )}
   
       </main>

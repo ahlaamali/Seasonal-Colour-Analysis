@@ -13,15 +13,17 @@ from src.clustering.cluster_calculations import extract_clusters
 from src.scoring.score_calculations import analyze
 
 
-def analyze_photo(image_data:bytes,season:str):
+def analyze_photo(image_data:bytes,season:str, subSeason:str):
     img = Image.open(BytesIO(image_data))
     image_reworked = ImageOps.exif_transpose(img).convert("RGB")
     image_reworked.thumbnail((512, 512))
-    corrected_image = np.array(image_reworked)
     
+    corrected_image = np.array(image_reworked)    
     adjusted = max_rgb(corrected_image)
     clusters = extract_clusters(adjusted)
-    result = analyze(clusters,season)
+    
+    result = analyze(clusters,season,subSeason)
+
     
     
     print("Analysis result:", result)
