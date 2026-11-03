@@ -122,7 +122,7 @@ function ImageUpload({season,subSeason}) {
             <p>This is not in line with {subSeason}.</p>
         )}
 
-        <p>Match percentage: {result.match}%</p>
+        <p>Match percentage: {Number(result.match).toFixed(0)}%</p>
         </div>
         )}
         
