@@ -1,7 +1,7 @@
 
 from fastapi import FastAPI, File, UploadFile,Form
 from fastapi.middleware.cors import CORSMiddleware
-from backend.analysis import analyze_photo
+from analysis import analyze_photo
 
 app = FastAPI()
 
@@ -10,6 +10,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "https://ahlaamali.github.io",
         
     ],
     allow_methods=["*"],
