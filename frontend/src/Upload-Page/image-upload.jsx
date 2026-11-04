@@ -1,9 +1,9 @@
 
 import { useState, useEffect } from 'react';
+import compressImage from './compress-image';
 
 function ImageUpload({season,subSeason}) {
     const [photo, setPhoto] = useState(null);
-    const [imageFile, setImageFile] = useState(null);
     const [error, setError] = useState('');
     const [result, setResult] = useState(null);
     const [status, setStatus] = useState("idle");
@@ -18,20 +18,21 @@ function ImageUpload({season,subSeason}) {
 
     async function handleUpload(file) {
         setStatus("loading");
+        try {
+        const compressedFile = await compressImage(file);  
         const formData = new FormData();
-        formData.append('file', file);
+        
+        formData.append('file', compressedFile);
         formData.append('season', season);
         formData.append('subSeason', subSeason);
 
-        try {
+      
             const response = await fetch('https://yajuvfg7k0.execute-api.ca-central-1.amazonaws.com/upload', {
             method: 'POST',
             body: formData,
             });
 
             if (!response.ok) {
-                const errorData = await response.json();
-                console.log("Backend validation error:", errorData);
                 throw new Error('Please try again.');
             }
 
@@ -61,7 +62,6 @@ function ImageUpload({season,subSeason}) {
 
         setPhoto(URL.createObjectURL(file));
         setResult(null);
-        setImageFile(file);
         setError('');
         handleUpload(file);
     }
