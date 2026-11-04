@@ -5,7 +5,7 @@ function Footer() {
       <p>
         Made by Ahlaam
         <br />
-        Image credits to:{' '}
+        Image credits:{' '}
         <a
           href="https://www.magnific.com/free-vector/hand-drawn-colorimetry-illustration_34595695.htm"
           target="_blank"
