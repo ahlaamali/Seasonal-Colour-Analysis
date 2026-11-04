@@ -1,3 +1,5 @@
+
+
 .season-selector {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -24,6 +26,7 @@
     background: rgba(0, 0, 0, 0.7);
     border-radius: 10px;
     
+    
 }
 
 .subseason-menu button {
@@ -40,8 +43,16 @@
     box-shadow: 0 0 20px 5px white;
     font-size: larger;
     background-color: #00000033;
+    border: 1px thin rgb(11, 11, 45);
 
 
+}
+@media (max-width: 700px) {
+    .subseason-menu button {
+        font-size: 18px;
+        padding: 10px;
+        
+    }
 }
 
 .season-selector img {
@@ -108,3 +119,4 @@
         padding: 10px;
     }
 }
+

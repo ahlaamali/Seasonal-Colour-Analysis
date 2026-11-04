@@ -69,7 +69,7 @@
 .back-button:hover{
     color:rgb(193, 211, 173);
     text-shadow: 0 0 2px #6b6375;
-    transition: filter 0.2s ease-in; 
+    transition: filter 0.1s ease-in; 
 }
 
 .analyzing {
@@ -78,7 +78,6 @@
     animation: fadeIn 0.8s ease-in-out infinite alternate;
 }
 
-/* Result fade-in */
 
 .fade-in {
     animation: resultFade 1s ease forwards;
