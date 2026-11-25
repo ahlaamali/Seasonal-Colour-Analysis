@@ -40,9 +40,7 @@ This project helped me develop experience with full stack development, image pro
 
 
 ## Screenshots
-<img width="200" height="400" alt="mobile-preview-iphone-17 copy" src="https://github.com/user-attachments/assets/bc2355bd-7136-4dcc-b324-646e4cec3e60" />
-
-<img width="1600" height="727" alt="Screen_recording_compressed" src="https://github.com/user-attachments/assets/c4990ea4-0e70-4dc6-ab38-466339518244" />
-
-
-
+<p align="center">
+  <img height="300" width="150" src="https://github.com/user-attachments/assets/bc2355bd-7136-4dcc-b324-646e4cec3e60" />
+  <img height="300" width="660" src="https://github.com/user-attachments/assets/c4990ea4-0e70-4dc6-ab38-466339518244" />
+</p>
