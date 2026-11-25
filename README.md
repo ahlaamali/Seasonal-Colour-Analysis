@@ -22,7 +22,6 @@ This project helped me develop experience with full stack development, image pro
 
 ## Image Pipeline Process
     1. Receive the uploaded image.
-
     2. Correct image orientation and convert to RGB.
     3. Resize the image.
     4. Apply white-balance calculations.
