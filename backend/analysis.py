@@ -21,12 +21,19 @@ def analyze_photo(image_data:bytes,season:str, subSeason:str):
     corrected_image = np.array(image_reworked)    
     adjusted = max_rgb(corrected_image)
     clusters = extract_clusters(adjusted)
+    dominant_hex = [
+    "#{:02X}{:02X}{:02X}".format(*map(round, centroid))
+    for centroid, count in clusters
+]
     
     result = analyze(clusters,season,subSeason)
 
     
     
     print("Analysis result:", result)
-    return result
+    return {
+        "result": result,
+        "dominant_hex": dominant_hex
+    }
 
     

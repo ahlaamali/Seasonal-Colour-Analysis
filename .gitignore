@@ -15,3 +15,5 @@ frontend/dist/
 !.env.example
 
 .DS_Store
+
+.txt

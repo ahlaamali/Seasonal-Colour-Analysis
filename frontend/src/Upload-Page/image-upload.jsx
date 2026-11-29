@@ -7,6 +7,7 @@ function ImageUpload({season,subSeason}) {
     const [error, setError] = useState('');
     const [result, setResult] = useState(null);
     const [status, setStatus] = useState("idle");
+    const [recommendations, setRecommendations] = useState(null);
 
     useEffect(() => {
     return () => {
@@ -27,7 +28,7 @@ function ImageUpload({season,subSeason}) {
         formData.append('subSeason', subSeason);
 
       
-            const response = await fetch('https://yajuvfg7k0.execute-api.ca-central-1.amazonaws.com/upload', {
+            const response = await fetch('http://127.0.0.1:8000/upload', {
             method: 'POST',
             body: formData,
             });
@@ -38,9 +39,12 @@ function ImageUpload({season,subSeason}) {
 
             const data = await response.json();
             console.log("Backend response:", data);
+            setRecommendations(data.recommendations ?? null);
+
             setResult(data.result ?? data);
             setError('');
             setStatus("success"); 
+            
 
         } catch (err) {
             console.error('Upload error:', err);
@@ -62,6 +66,7 @@ function ImageUpload({season,subSeason}) {
 
         setPhoto(URL.createObjectURL(file));
         setResult(null);
+        setRecommendations(null);
         setError('');
         handleUpload(file);
     }
@@ -70,6 +75,7 @@ function ImageUpload({season,subSeason}) {
     console.log("Result data:", result);
 
     return (
+        <>
         <section className="image-upload">
             <div className="photo-container">
                 {photo ? (
@@ -115,19 +121,57 @@ function ImageUpload({season,subSeason}) {
 
             {result.match >= 60 ? (
             <>
-                <p>This is in line with {subSeason}!</p>
+                <p>This colour works well with your {subSeason} palette!</p>
 
             </>
         ) : (
-            <p>This is not in line with {subSeason}.</p>
+            <p>This colour doesn't work as well with your {subSeason} palette.</p>
         )}
 
-        <p>Match percentage: {Number(result.match).toFixed(0)}%</p>
+        
         </div>
         )}
         
         </section>
-        
+        {result && result.match >= 60 &&
+ recommendations?.recommendations?.length > 0 && (
+    <section className="recommendations-section recommendations-fade-in">
+        <div>
+
+            <h2>Recommended Combinations</h2>
+
+            <p className="recommendations-subtitle">
+                Complementary colours that pair well with your seasonal palette.
+            </p>
+
+            <div className="recommendations-grid">
+
+                {recommendations.recommendations.map((colour, index) => (
+                    <div className="recommendation-card" key={index}>
+
+                        <div
+                            className="recommendation-swatch"
+                            style={{ backgroundColor: colour.hex }}
+                        />
+
+                        <div className="recommendation-info">
+
+                            <h3>{colour.name}</h3>
+
+                            <p className="recommendation-reason">
+                                {colour.reason}
+                            </p>
+
+                        </div>
+
+                    </div>
+                ))}
+
+            </div>
+        </div>
+    </section>
+        )}
+    </>    
     );
 }
 
