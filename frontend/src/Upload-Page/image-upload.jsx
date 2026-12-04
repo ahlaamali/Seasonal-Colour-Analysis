@@ -28,7 +28,7 @@ function ImageUpload({season,subSeason}) {
         formData.append('subSeason', subSeason);
 
       
-            const response = await fetch('http://127.0.0.1:8000/upload', {
+            const response = await fetch('https://yajuvfg7k0.execute-api.ca-central-1.amazonaws.com/upload', {
             method: 'POST',
             body: formData,
             });
