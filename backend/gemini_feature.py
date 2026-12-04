@@ -53,5 +53,6 @@ def recommend_colors(season, dominant_hex):
     result = RecommendationResponse.model_validate_json(
         response.text
     )
+    print(result)
 
     return result.model_dump()
