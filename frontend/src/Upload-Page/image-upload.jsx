@@ -17,6 +17,7 @@ function ImageUpload({season,subSeason}) {
     };
 }, [photo]);
 
+
     async function handleUpload(file) {
         setStatus("loading");
         try {
