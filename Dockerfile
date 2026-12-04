@@ -13,8 +13,7 @@ COPY requirements.txt .
 
 RUN uv pip install --system --no-cache -r requirements.txt
 
-COPY src/ ./src/ 
-COPY backend/ ./backend/ 
+COPY backend/ ./backend/
 
 WORKDIR /var/task/backend
 
