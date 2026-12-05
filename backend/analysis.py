@@ -1,12 +1,10 @@
-
-from PIL import Image
+from PIL import Image, ImageOps
 import numpy as np
-from PIL import Image,ImageOps
 from io import BytesIO
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from src.whitebalance.lighting_calculations import max_rgb
 from src.clustering.cluster_calculations import extract_clusters
