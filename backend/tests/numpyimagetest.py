@@ -29,7 +29,7 @@ img2 = np.array([
     [ [70, 80, 90],  [100,110,120]  ]     
 ], dtype=np.uint8)
 img = Image.fromarray(img2)#shows image immediately.
-im = img.resize((200, 200), Image.NEAREST)
+im = img.resize((200, 200), Image.Resampling.NEAREST)
 
 im.show()
 #or save it as a png 

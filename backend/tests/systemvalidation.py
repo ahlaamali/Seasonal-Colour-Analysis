@@ -6,20 +6,18 @@ from src.scoring.score_calculations import analyze
 from src.imagemodifying.image_calculations import image_load
 folder = Path("data/raw/")
 
-with open("data/labels.json","r") as file:
-    catalog = json.load(file)
+with open("data/labels.json","r") as f:
+    catalog = json.load(f)
 
 
 
-for file in folder.glob("*.jpeg"):
-    colour = name_parse_colour(file.stem)
+for image_path in folder.glob("*.jpeg"):
+    colour = name_parse_colour(image_path.stem)
     season = catalog.get(colour)
-    img = image_load(file)
+    img = image_load(image_path)
     clusters = extract_clusters(img)
-    print(file.name, colour, season)
-    print(analyze(clusters,season))
-    
-
+    print(image_path.name, colour, season)
+    print(analyze(clusters, season))
     
     
 
