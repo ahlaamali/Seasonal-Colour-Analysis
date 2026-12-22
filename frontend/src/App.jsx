@@ -20,9 +20,9 @@ function App() {
   return (
     <div className="landingPage">
         <Header title={display ? "Upload your photo" : "Seasonal Colour Analysis"}
-        subtitle={!display ? "Choose your seasonal colour palette." : null}/>
+        subtitle={!display ? "Choose your seasonal colour palette." : "Ensure the garment fills the entire photo."}/>
 
-      <main className="seasonContent">
+     <main className={`seasonContent ${display ? "uploadContent" : ""}`}>
           {display ? (
             <Upload
               onBack={() => setDisplay(false)}

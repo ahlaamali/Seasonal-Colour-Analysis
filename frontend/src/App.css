@@ -27,7 +27,14 @@ body{
     gap: 16px;
 }
 
+.uploadContent {
+    flex: 1;
+}
 
+.landingPage > footer {
+    margin-top: auto;
+    box-sizing: border-box;
+}
 
 
 

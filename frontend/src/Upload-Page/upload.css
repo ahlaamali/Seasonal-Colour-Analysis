@@ -3,13 +3,13 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 50px;
+    margin-top: 20px;
     text-align: center;
     color: #e8e3f5;
     gap: 15px;
 }
 
-.photo-container {
+.photo-container {    
     width: 200px;
     height: 200px;
     display: flex;
@@ -64,6 +64,7 @@
     cursor: pointer;
     padding: 8px;
     color:white;
+    
 }
 
 .back-button:hover{
