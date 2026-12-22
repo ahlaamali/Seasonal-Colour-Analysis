@@ -21,6 +21,18 @@ This project helped me develop experience with full stack development, image pro
 
 **Cloud & Deployment:** AWS Lambda, Amazon API Gateway, Amazon ECR, Docker, GitHub Actions, GitHub Pages
 
+## System Design
+
+```mermaid
+flowchart TD
+    A[User] --> B[React Frontend - GitHub Pages]
+    B <-->|HTTPS REST API| C[Amazon API Gateway]
+    C <--> D[AWS Lambda - FastAPI]
+    E[Amazon ECR] -.->|Docker Container Image| D
+    D --> F[Image Processing and Colour Scoring]
+    D <--> G[Google Gemini API]
+```
+
 ## Image Pipeline Process
     1. Receive the uploaded image.
     2. Correct image orientation and convert to RGB.
