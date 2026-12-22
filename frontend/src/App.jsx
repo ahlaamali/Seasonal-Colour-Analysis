@@ -8,7 +8,7 @@ import Footer from './Footer/footer';
 import './Footer/footer.css';
 import Upload from './Upload-Page/upload-page';
 import { useState } from 'react';
-
+import Steps from './Steps/Steps';
 
 
 function App() {
@@ -17,19 +17,10 @@ function App() {
   const [subSeason, setSubSeason] = useState('');
   const [season, setSeason] = useState('');
 
-  async function getSeason() {
-  const response = await fetch(
-    'http://127.0.0.1:8000/season'
-  );
-
-  const data = await response.json();
-
-  setSeason(data.season);
-}
-
   return (
     <div className="landingPage">
-        <Header title={display ? "Upload your photo" : "Choose your season"}/>
+        <Header title={display ? "Upload your photo" : "Seasonal Colour Analysis"}
+        subtitle={!display ? "Choose your seasonal colour palette." : null}/>
 
       <main className="seasonContent">
           {display ? (
@@ -52,6 +43,7 @@ function App() {
           )}
   
       </main>
+      {!display && <Steps />}
       <Footer />
     </div>
   );

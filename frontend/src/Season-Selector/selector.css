@@ -69,40 +69,40 @@
 .winterImg,
 .summerImg,
 .springImg,
-.autumnImg{
-    
-    transition: filter 0.1s ease-in-out; 
+.autumnImg{   
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                filter 0.2s ease;
     
 }
 
 .autumnImg:hover{
     box-shadow: 0 0 20px 5px sienna;
-    transform: scale(1.03); 
-    filter: brightness(0.6); 
+    transform: scale(1.02); 
+    filter: brightness(0.8); 
 }
 
 .winterImg:hover{
     box-shadow: 0 0 20px 5px navy;
-    transform: scale(1.03); 
-    filter: brightness(0.6); 
+    transform: scale(1.02); 
+    filter: brightness(0.8); 
     
 
 }
 
 .springImg:hover{
     box-shadow: 0 0 20px 5px yellow;
-    transform: scale(1.03);
-    filter: brightness(0.6);  
+    transform: scale(1.02);
+    filter: brightness(0.8);  
 
 
 }
 
 .summerImg:hover{
     box-shadow: 0 0 20px 5px seagreen;
-    transform: scale(1.03); 
-    filter: brightness(0.6); 
+    transform: scale(1.02); 
+    filter: brightness(0.8); 
 }
-
 
 
 
@@ -121,3 +121,8 @@
     }
 }
 
+.Winter:hover .winterImg,
+.Winter:has(.subseason-menu) .winterImg {
+    box-shadow: 0 0 20px 5px navy;
+    filter: brightness(0.8);
+}

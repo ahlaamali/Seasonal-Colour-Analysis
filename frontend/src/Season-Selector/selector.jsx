@@ -23,7 +23,8 @@ function Selector({onSeasonClick,onSubseasonClick}){
     }
     
     return (
-        <div className="season-selector">
+       
+        <div className="season-selector">       
             {seasons.map(({ name, image, sub }) => (
                 <div className={name} key={name}>
                     <img
